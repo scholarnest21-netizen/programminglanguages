@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Programming Languages — ScholarNest</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --slate: #2d2d44;
+    --accent: #5b5ef4;
+    --accent-light: #8b8ef7;
+    --gold: #e8a838;
+    --pale: #f0f0ff;
+    --white: #ffffff;
+    --muted: #6b6b8a;
+    --border: #ddddf5;
+    --card-bg: #fafaff;
+    --code-bg: #1a1a2e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #f7f7ff;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,247,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink);
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+  .logo-text span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 1.5rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.875rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--ink) 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 20%, rgba(91,94,244,0.35) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(232,168,56,0.15) 0%, transparent 50%);
+  }
+  .hero-content { position: relative; max-width: 720px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(91,94,244,0.25);
+    border: 1px solid rgba(91,94,244,0.5);
+    color: var(--accent-light);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.35rem 1rem;
+    border-radius: 100px; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.03em; margin-bottom: 1rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p {
+    font-size: 1.1rem; color: rgba(255,255,255,0.7);
+    max-width: 560px; margin: 0 auto 2rem;
+  }
+
+  .toc-pills {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    justify-content: center; margin-top: 2rem;
+  }
+  .toc-pills a {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .toc-pills a:hover {
+    background: var(--accent); border-color: var(--accent); color: white;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+  section { padding: 4rem 0; }
+  section:nth-child(even) { background: white; }
+
+  .section-label {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .section-label span {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  h2 {
+    font-size: 1.75rem; font-weight: 700;
+    letter-spacing: -0.025em; margin-bottom: 1.25rem;
+  }
+  h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.75rem; }
+
+  p { color: #3a3a5c; margin-bottom: 1rem; }
+
+  /* ── DEFINITION CARD ── */
+  .def-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem; margin: 1.5rem 0;
+  }
+  .def-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    border-top: 3px solid var(--accent);
+  }
+  .def-card .label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem;
+  }
+  .def-card h3 { margin-bottom: 0.4rem; }
+  .def-card p { font-size: 0.9rem; margin: 0; }
+
+  /* ── SOFTWARE FLOWCHART ── */
+  .flowchart-wrap {
+    background: var(--ink);
+    border-radius: 16px; padding: 2.5rem 1.5rem;
+    margin: 2rem 0; overflow-x: auto;
+  }
+  .flow-title {
+    text-align: center; color: var(--gold);
+    font-size: 1rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 2rem;
+  }
+
+  .tree {
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .tree-node {
+    background: rgba(91,94,244,0.2);
+    border: 1px solid rgba(91,94,244,0.5);
+    color: white; border-radius: 8px;
+    padding: 0.6rem 1.4rem; font-size: 0.9rem; font-weight: 600;
+    text-align: center; white-space: nowrap;
+  }
+  .tree-node.root {
+    background: var(--accent); border-color: var(--accent);
+    font-size: 1.05rem; padding: 0.75rem 2rem;
+  }
+  .tree-node.gold {
+    background: rgba(232,168,56,0.25); border-color: var(--gold); color: var(--gold);
+  }
+  .tree-node.green {
+    background: rgba(52,211,153,0.15); border-color: #34d399; color: #34d399;
+    font-size: 0.78rem; padding: 0.45rem 0.8rem;
+  }
+
+  .v-connector {
+    width: 2px; height: 30px;
+    background: linear-gradient(to bottom, var(--accent), rgba(91,94,244,0.3));
+    margin: 0 auto;
+  }
+  .h-branch {
+    display: flex; align-items: flex-start;
+    gap: 0; position: relative;
+    justify-content: center;
+  }
+  .branch-col {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 1rem;
+  }
+  .h-line {
+    height: 2px;
+    background: rgba(91,94,244,0.4);
+    position: absolute; top: 0;
+  }
+
+  /* Two-branch layout */
+  .two-branch {
+    display: flex; gap: 3rem; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .branch-sub {
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+  }
+  .leaf-row {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
+  }
+
+  /* ── LANG TYPE DIAGRAM ── */
+  .lang-diagram {
+    display: flex; flex-direction: column; align-items: center;
+    background: var(--ink); border-radius: 16px;
+    padding: 2rem; margin: 2rem 0;
+  }
+  .lang-branch {
+    display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .lang-col {
+    display: flex; flex-direction: column; align-items: center; min-width: 140px;
+  }
+  .lang-node {
+    border-radius: 8px; padding: 0.55rem 1.2rem;
+    font-size: 0.85rem; font-weight: 600; text-align: center;
+    border: 1px solid; white-space: nowrap;
+  }
+  .lang-node.lll { background: rgba(239,68,68,0.2); border-color: #ef4444; color: #fca5a5; }
+  .lang-node.hll { background: rgba(52,211,153,0.2); border-color: #34d399; color: #6ee7b7; }
+  .lang-node.sub { background: rgba(251,191,36,0.15); border-color: #fbbf24; color: #fcd34d; font-size: 0.78rem; padding: 0.4rem 0.9rem; }
+  .lang-node.leaf { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); font-size: 0.72rem; padding: 0.35rem 0.7rem; }
+
+  /* ── TRANSLATOR CARDS ── */
+  .translator-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem; margin: 1.5rem 0;
+  }
+  .t-card {
+    border-radius: 12px; padding: 1.5rem;
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .t-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+  }
+  .t-card.assembler::before { background: #ef4444; }
+  .t-card.compiler::before  { background: var(--accent); }
+  .t-card.interpreter::before { background: #34d399; }
+
+  .t-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .t-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .t-card p { font-size: 0.88rem; margin: 0; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem;
+    border-radius: 4px; margin-bottom: 0.5rem;
+  }
+  .tag.red { background: rgba(239,68,68,0.15); color: #ef4444; }
+  .tag.blue { background: rgba(91,94,244,0.15); color: var(--accent); }
+  .tag.green { background: rgba(52,211,153,0.15); color: #10b981; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+    margin: 1.5rem 0; font-size: 0.88rem;
+  }
+  .compare-table th {
+    background: var(--ink); color: white;
+    padding: 0.75rem 1rem; text-align: left;
+    font-weight: 600; font-size: 0.82rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .compare-table th:first-child { border-radius: 8px 0 0 0; }
+  .compare-table th:last-child  { border-radius: 0 8px 0 0; }
+  .compare-table td {
+    padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: var(--card-bg); }
+
+  /* ── PROCESS FLOW ── */
+  .process-flow {
+    display: flex; align-items: center;
+    gap: 0; flex-wrap: wrap;
+    background: var(--ink); border-radius: 12px;
+    padding: 1.5rem 1.25rem; margin: 1.5rem 0; overflow-x: auto;
+  }
+  .pf-step {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 0.75rem 1rem;
+    color: white; font-size: 0.82rem; font-weight: 500;
+    text-align: center; min-width: 100px; white-space: nowrap;
+  }
+  .pf-arrow {
+    color: var(--accent-light); font-size: 1.2rem;
+    padding: 0 0.5rem; flex-shrink: 0;
+  }
+
+  /* ── EXAMPLES BOX ── */
+  .examples-box {
+    background: var(--code-bg);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+    margin: 1rem 0; border-left: 4px solid var(--accent);
+  }
+  .examples-box .ex-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; color: var(--accent-light);
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.6rem;
+  }
+  .examples-box .ex-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .ex-tag {
+    background: rgba(91,94,244,0.2); border: 1px solid rgba(91,94,244,0.4);
+    color: #a5b4fc; border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem; padding: 0.25rem 0.7rem;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: rgba(91,94,244,0.08);
+    border: 1px solid rgba(91,94,244,0.2);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 1rem 1.25rem;
+    margin: 1rem 0; font-size: 0.9rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2.5rem 1rem;
+  }
+  footer .logo-text { color: white; font-size: 1.1rem; font-weight: 700; }
+  footer .logo-text span { color: var(--accent-light); }
+  footer p { margin-top: 0.5rem; font-size: 0.82rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .two-branch, .lang-branch { gap: 1.5rem; }
+    .process-flow { gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">🎓</div>
+    <span class="logo-text">Scholar<span>Nest</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#basics">Basics</a></li>
+    <li><a href="#software">Software</a></li>
+    <li><a href="#languages">Languages</a></li>
+    <li><a href="#translators">Translators</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📘 Computer Science Notes</div>
+    <h1>Computer<br><em>Programming Languages</em></h1>
+    <p>A complete visual guide — from machine language to high-level languages, software types, and translators.</p>
+    <div class="toc-pills">
+      <a href="#basics">Core Concepts</a>
+      <a href="#software">Software Types</a>
+      <a href="#lll">Low-Level Language</a>
+      <a href="#hll">High-Level Language</a>
+      <a href="#translators">Translators</a>
+      <a href="#comparison">Comparison</a>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: BASICS -->
+<section id="basics">
+  <div class="container">
+    <div class="section-label"><span>01 — Core Concepts</span></div>
+    <h2>What is a Programming Language?</h2>
+    <p>A programming language is an <strong>artificial language</strong> used to control the behaviour of a machine — particularly a computer. Like human languages, they are defined through <strong>syntax</strong> (structure) and <strong>semantics</strong> (meaning).</p>
+
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="label">Computer</div>
+        <h3>💻 Electronic Machine</h3>
+        <p>An electronic device capable of processing instructions to perform tasks automatically.</p>
+      </div>
+      <div class="def-card">
+        <div class="label">Program</div>
+        <h3>📋 Set of Instructions</h3>
+        <p>A collection of statements or instructions that tell the computer what to do, step by step.</p>
+      </div>
+      <div class="def-card">
+        <div class="label">Language</div>
+        <h3>🗣️ System of Communication</h3>
+        <p>Computer languages facilitate communication between the user and the machine.</p>
+      </div>
+      <div class="def-card">
+        <div class="label">Software</div>
+        <h3>📦 Set of Programs</h3>
+        <p>A collection of programs that work together to perform specific tasks on a computer.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      💡 Programming languages allow us to <strong>express algorithms precisely</strong>, organize and manipulate information, and ultimately create computer software.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: SOFTWARE -->
+<section id="software" style="background:white;">
+  <div class="container">
+    <div class="section-label"><span>02 — Software Types</span></div>
+    <h2>Types of Software</h2>
+    <p>Software is broadly divided into two categories — <strong>System Software</strong> and <strong>Application Software</strong>. Each serves a distinct purpose in the computing ecosystem.</p>
+
+    <!-- SOFTWARE FLOWCHART -->
+    <div class="flowchart-wrap">
+      <div class="flow-title">📊 Software Hierarchy Diagram</div>
+      <div class="tree">
+
+        <!-- Root -->
+        <div class="tree-node root">SOFTWARE</div>
+        <div class="v-connector"></div>
+
+        <!-- Level 1 split -->
+        <div class="two-branch">
+
+          <!-- System Software -->
+          <div class="branch-sub">
+            <div class="tree-node gold">System Software</div>
+            <div class="v-connector"></div>
+            <!-- Three sub-branches -->
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+
+              <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+                <div class="v-connector" style="height:20px;"></div>
+                <div class="tree-node" style="font-size:0.78rem;padding:0.4rem 0.8rem;">Operating System</div>
+                <div class="v-connector" style="height:20px;"></div>
+                <div class="tree-node green">UNIX</div>
+                <div class="v-connector" style="height:8px;"></div>
+                <div class="tree-node green">Windows</div>
+                <div class="v-connector" style="height:8px;"></div>
+                <div class="tree-node green">Linux / Mac OS</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+                <div class="v-connector" style="height:20px;"></div>
+                <div class="tree-node" style="font-size:0.78rem;padding:0.4rem 0.8rem;">Utility Programs</div>
+                <div class="v-connector" style="height:20px;"></div>
+                <div class="tree-node green">File Management</div>
+                <div class="v-connector" style="height:8px;"></div>
+                <div class="tree-node green">I/O Management</div>
+                <div class="v-connector" style="height:8px;"></div>
+                <div class="tree-node green">System Utilities</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+                <div class="v-connector" style="height:20px;"></div>
+                <div class="tree-node" style="font-size:0.78rem;padding:0.4rem 0.8rem;">Language Translation</div>
+                <div class="v-connector" style="height:20px;"></div>
+                <div class="tree-node green">Assembler</div>
+                <div class="v-connector" style="height:8px;"></div>
+                <div class="tree-node green">Compiler</div>
+                <div class="v-connector" style="height:8px;"></div>
+                <div class="tree-node green">Interpreter</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Application Software -->
+          <div class="branch-sub">
+            <div class="tree-node gold">Application Software</div>
+            <div class="v-connector"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;padding-top:0.5rem;">
+              <div class="tree-node green">Word Processing (MS Word)</div>
+              <div class="tree-node green">Spreadsheet (MS Excel)</div>
+              <div class="tree-node green">Presentation (PowerPoint)</div>
+              <div class="tree-node green">Games</div>
+              <div class="tree-node green">Business Software</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="label">System Software</div>
+        <h3>⚙️ Manages Hardware</h3>
+        <p>Controls and coordinates the hardware components and provides a platform for other software. Examples: MS-DOS, Unix, Linux, Windows XP.</p>
+      </div>
+      <div class="def-card">
+        <div class="label">Application Software</div>
+        <h3>📱 User-Facing Tasks</h3>
+        <p>Designed to help users perform specific tasks directly. Examples: MS Word, Excel, PowerPoint, games, and business applications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: LANGUAGE TYPES -->
+<section id="languages">
+  <div class="container">
+    <div class="section-label"><span>03 — Language Types</span></div>
+    <h2>Types of Programming Languages</h2>
+    <p>Programming languages are classified into <strong>Low-Level Languages (LLL)</strong> and <strong>High-Level Languages (HLL)</strong>, each with distinct characteristics and use cases.</p>
+
+    <!-- Language Classification Diagram -->
+    <div class="lang-diagram">
+      <div class="flow-title">Programming Language Classification</div>
+      <div class="tree-node root" style="margin-bottom:0;">Programming Languages</div>
+      <div class="v-connector"></div>
+      <div class="lang-branch">
+
+        <!-- LLL -->
+        <div class="lang-col">
+          <div class="lang-node lll">Low Level Language (LLL)</div>
+          <div class="v-connector"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+            <div class="lang-node sub">Machine Language (MLL)</div>
+            <div class="lang-node sub">Assembly Language</div>
+          </div>
+        </div>
+
+        <!-- HLL -->
+        <div class="lang-col">
+          <div class="lang-node hll">High Level Language (HLL)</div>
+          <div class="v-connector"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;max-width:300px;">
+            <div class="lang-node leaf">FORTRAN</div>
+            <div class="lang-node leaf">COBOL</div>
+            <div class="lang-node leaf">BASIC</div>
+            <div class="lang-node leaf">PASCAL</div>
+            <div class="lang-node leaf">C</div>
+            <div class="lang-node leaf">C++</div>
+            <div class="lang-node leaf">Java</div>
+            <div class="lang-node leaf">Visual Basic</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Machine Language -->
+    <div id="lll" style="margin-top:2.5rem;">
+      <h3 style="font-size:1.3rem; color:var(--ink); margin-bottom:1rem;">🔵 Machine Language</h3>
+      <p>Machine language is the <strong>lowest level of programming language</strong>, consisting entirely of binary digits <strong>(0s and 1s)</strong>. It is the only language a computer directly understands without any translation.</p>
+
+      <div class="process-flow">
+        <div class="pf-step">Binary Code<br><small style="opacity:0.6">0s and 1s</small></div>
+        <div class="pf-arrow">→</div>
+        <div class="pf-step">CPU Reads<br><small style="opacity:0.6">Directly</small></div>
+        <div class="pf-arrow">→</div>
+        <div class="pf-step">Executes<br><small style="opacity:0.6">Instantly</small></div>
+      </div>
+
+      <div class="def-grid">
+        <div class="def-card" style="border-top-color:#ef4444;">
+          <div class="label" style="color:#ef4444;">Disadvantage</div>
+          <h3>Hard to Write</h3>
+          <p>Writing instructions in binary is extremely difficult and prone to errors for human programmers.</p>
+        </div>
+        <div class="def-card" style="border-top-color:#ef4444;">
+          <div class="label" style="color:#ef4444;">Disadvantage</div>
+          <h3>Hard to Maintain</h3>
+          <p>Maintenance and debugging of machine-level programs is very difficult due to the numeric nature of code.</p>
+        </div>
+        <div class="def-card" style="border-top-color:#10b981;">
+          <div class="label" style="color:#10b981;">Advantage</div>
+          <h3>Fastest Execution</h3>
+          <p>No translation needed — the CPU processes it directly, making it the fastest language to execute.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assembly Language -->
+    <div style="margin-top:2.5rem;">
+      <h3 style="font-size:1.3rem; color:var(--ink); margin-bottom:1rem;">🟡 Assembly Language</h3>
+      <p>Assembly language reduced the difficulties of machine language by using <strong>English-like symbolic representations called Mnemonics</strong> (e.g., ADD, SUB, MOV, COMP) to represent instructions.</p>
+
+      <div class="examples-box">
+        <div class="ex-label">Example Mnemonics</div>
+        <div class="ex-list">
+          <span class="ex-tag">ADD</span>
+          <span class="ex-tag">SUB</span>
+          <span class="ex-tag">MOV</span>
+          <span class="ex-tag">COMP</span>
+          <span class="ex-tag">JMP</span>
+        </div>
+      </div>
+
+      <div class="process-flow">
+        <div class="pf-step">Assembly Code<br><small style="opacity:0.6">Mnemonics</small></div>
+        <div class="pf-arrow">→</div>
+        <div class="pf-step" style="border-color:rgba(232,168,56,0.5); background:rgba(232,168,56,0.1);">Assembler<br><small style="opacity:0.6">Translator</small></div>
+        <div class="pf-arrow">→</div>
+        <div class="pf-step">Machine Code<br><small style="opacity:0.6">Binary</small></div>
+        <div class="pf-arrow">→</div>
+        <div class="pf-step">CPU Executes</div>
+      </div>
+
+      <div class="callout">
+        ⚠️ Assembly language programs are <strong>not portable</strong> — since data is stored in hardware registers that differ between machines, the code must be rewritten for different hardware.
+      </div>
+    </div>
+
+    <!-- High Level Language -->
+    <div id="hll" style="margin-top:2.5rem;">
+      <h3 style="font-size:1.3rem; color:var(--ink); margin-bottom:1rem;">🟢 High-Level Language (HLL)</h3>
+      <p>High-level languages use <strong>English-like syntax</strong>, making them easy to write, read, and understand. They are <strong>machine-independent</strong>, allowing the programmer to focus on logic rather than hardware details.</p>
+
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="label">Feature</div>
+          <h3>✅ Easy to Learn</h3>
+          <p>English-like syntax makes programs readable and understandable even for beginners.</p>
+        </div>
+        <div class="def-card">
+          <div class="label">Feature</div>
+          <h3>✅ Machine Independent</h3>
+          <p>Code can run on different hardware without major changes — greatly improving portability.</p>
+        </div>
+        <div class="def-card">
+          <div class="label">Feature</div>
+          <h3>✅ Focus on Logic</h3>
+          <p>Programmers can focus entirely on solving the problem without worrying about low-level hardware details.</p>
+        </div>
+      </div>
+
+      <div class="process-flow">
+        <div class="pf-step">HLL Source Code<br><small style="opacity:0.6">e.g. C, Java</small></div>
+        <div class="pf-arrow">→</div>
+        <div class="pf-step" style="border-color:rgba(52,211,153,0.5); background:rgba(52,211,153,0.1);">Compiler /<br>Interpreter</div>
+        <div class="pf-arrow">→</div>
+        <div class="pf-step">Machine Code</div>
+        <div class="pf-arrow">→</div>
+        <div class="pf-step">CPU Executes</div>
+      </div>
+
+      <div class="examples-box">
+        <div class="ex-label">Examples of High-Level Languages</div>
+        <div class="ex-list">
+          <span class="ex-tag">FORTRAN</span>
+          <span class="ex-tag">COBOL</span>
+          <span class="ex-tag">BASIC</span>
+          <span class="ex-tag">PASCAL</span>
+          <span class="ex-tag">C</span>
+          <span class="ex-tag">C++</span>
+          <span class="ex-tag">Java</span>
+          <span class="ex-tag">Visual Basic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TRANSLATORS -->
+<section id="translators" style="background:white;">
+  <div class="container">
+    <div class="section-label"><span>04 — Translators</span></div>
+    <h2>Language Translators</h2>
+    <p>Computers understand only machine language (binary 0s and 1s). <strong>Translators</strong> are programs that convert source code written in high-level or assembly languages into machine-level language that the computer can execute.</p>
+
+    <div class="callout">
+      📌 Every programming language has its <strong>own compiler or translator</strong>. Translators accept a program in a high-level or low-level language and produce an equivalent machine language program as output.
+    </div>
+
+    <!-- Translator type overview -->
+    <div class="lang-diagram" style="margin:2rem 0;">
+      <div class="flow-title">Types of Translators</div>
+      <div class="tree-node root" style="margin-bottom:0;">Translators</div>
+      <div class="v-connector"></div>
+      <div style="display:flex; gap:2rem; flex-wrap:wrap; justify-content:center;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="v-connector" style="height:15px;"></div>
+          <div class="lang-node lll">Assembler</div>
+          <div class="v-connector" style="height:15px;"></div>
+          <div class="lang-node leaf" style="font-size:0.72rem; text-align:center; max-width:130px; white-space:normal; line-height:1.4;">Assembly → Machine Language</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="v-connector" style="height:15px;"></div>
+          <div class="lang-node hll">Compiler</div>
+          <div class="v-connector" style="height:15px;"></div>
+          <div class="lang-node leaf" style="font-size:0.72rem; text-align:center; max-width:130px; white-space:normal; line-height:1.4;">HLL → Machine Language (Whole Program)</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="v-connector" style="height:15px;"></div>
+          <div class="lang-node sub">Interpreter</div>
+          <div class="v-connector" style="height:15px;"></div>
+          <div class="lang-node leaf" style="font-size:0.72rem; text-align:center; max-width:130px; white-space:normal; line-height:1.4;">HLL → Machine Language (Line by Line)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three translator cards -->
+    <div class="translator-grid">
+
+      <div class="t-card assembler">
+        <div class="tag red">Low Level</div>
+        <div class="t-icon">🔧</div>
+        <h3>Assembler</h3>
+        <p>Converts <strong>Assembly Language</strong> into <strong>Machine Language</strong>. Assembly programs use mnemonics (ADD, SUB, MOV) which the assembler translates to binary instructions the CPU can execute.</p>
+        <div class="process-flow" style="margin-top:1rem; padding:0.75rem; flex-wrap:nowrap;">
+          <div class="pf-step" style="font-size:0.75rem;">Assembly Code</div>
+          <div class="pf-arrow">→</div>
+          <div class="pf-step" style="font-size:0.75rem; border-color:rgba(239,68,68,0.5); background:rgba(239,68,68,0.1);">Assembler</div>
+          <div class="pf-arrow">→</div>
+          <div class="pf-step" style="font-size:0.75rem;">Machine Code</div>
+        </div>
+      </div>
+
+      <div class="t-card compiler">
+        <div class="tag blue">High Level</div>
+        <div class="t-icon">⚡</div>
+        <h3>Compiler</h3>
+        <p>Converts the <strong>entire HLL source program</strong> into machine code at once. It scans all errors first — if error-free, produces an <strong>object program</strong> (machine code) which can then be executed separately.</p>
+        <div class="process-flow" style="margin-top:1rem; padding:0.75rem; flex-wrap:nowrap;">
+          <div class="pf-step" style="font-size:0.75rem;">Source Program</div>
+          <div class="pf-arrow">→</div>
+          <div class="pf-step" style="font-size:0.75rem;">Compiler</div>
+          <div class="pf-arrow">→</div>
+          <div class="pf-step" style="font-size:0.75rem;">Object Program</div>
+        </div>
+      </div>
+
+      <div class="t-card interpreter">
+        <div class="tag green">High Level</div>
+        <div class="t-icon">📝</div>
+        <h3>Interpreter</h3>
+        <p>Translates and executes the HLL program <strong>line by line</strong>. It checks each statement for errors, converts it to machine code, executes it, and moves to the next — stopping when an error is encountered.</p>
+        <div class="process-flow" style="margin-top:1rem; padding:0.75rem; flex-wrap:wrap; gap:0.4rem;">
+          <div class="pf-step" style="font-size:0.72rem;">Read Line</div>
+          <div class="pf-arrow">→</div>
+          <div class="pf-step" style="font-size:0.72rem;">Check Error</div>
+          <div class="pf-arrow">→</div>
+          <div class="pf-step" style="font-size:0.72rem;">Translate</div>
+          <div class="pf-arrow">→</div>
+          <div class="pf-step" style="font-size:0.72rem;">Execute</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: COMPARISON TABLE -->
+<section id="comparison">
+  <div class="container">
+    <div class="section-label"><span>05 — Quick Comparison</span></div>
+    <h2>Language Comparison at a Glance</h2>
+    <p>A side-by-side comparison of all three language levels helps understand their key differences in terms of usage, difficulty, and portability.</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Machine Language</th>
+          <th>Assembly Language</th>
+          <th>High-Level Language</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Form</strong></td>
+          <td>Binary (0s and 1s)</td>
+          <td>Mnemonics (ADD, MOV)</td>
+          <td>English-like statements</td>
+        </tr>
+        <tr>
+          <td><strong>Readability</strong></td>
+          <td>Very difficult</td>
+          <td>Moderate</td>
+          <td>Easy</td>
+        </tr>
+        <tr>
+          <td><strong>Portability</strong></td>
+          <td>Not portable</td>
+          <td>Not portable</td>
+          <td>Portable (machine independent)</td>
+        </tr>
+        <tr>
+          <td><strong>Translator Needed</strong></td>
+          <td>None</td>
+          <td>Assembler</td>
+          <td>Compiler or Interpreter</td>
+        </tr>
+        <tr>
+          <td><strong>Error Detection</strong></td>
+          <td>Very difficult</td>
+          <td>Difficult</td>
+          <td>Easy with compiler/interpreter</td>
+        </tr>
+        <tr>
+          <td><strong>Execution Speed</strong></td>
+          <td>Fastest</td>
+          <td>Fast</td>
+          <td>Slower (needs translation)</td>
+        </tr>
+        <tr>
+          <td><strong>Examples</strong></td>
+          <td>Binary instructions</td>
+          <td>x86 Assembly</td>
+          <td>C, Java, FORTRAN, BASIC</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Compiler vs Interpreter -->
+    <h3 style="font-size:1.3rem; margin-top:2rem; margin-bottom:1rem;">Compiler vs Interpreter</h3>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>⚡ Compiler</th>
+          <th>📝 Interpreter</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Translation</strong></td>
+          <td>Entire program at once</td>
+          <td>Line by line (statement by statement)</td>
+        </tr>
+        <tr>
+          <td><strong>Error Reporting</strong></td>
+          <td>Lists all errors after scanning the full program</td>
+          <td>Stops at the first error encountered</td>
+        </tr>
+        <tr>
+          <td><strong>Output</strong></td>
+          <td>Produces an Object Program (executable)</td>
+          <td>No separate executable file produced</td>
+        </tr>
+        <tr>
+          <td><strong>Execution</strong></td>
+          <td>Object program executed separately after compilation</td>
+          <td>Executes each line immediately after translation</td>
+        </tr>
+        <tr>
+          <td><strong>Speed</strong></td>
+          <td>Faster overall execution after compilation</td>
+          <td>Slower — translates on each run</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-text">Scholar<span>Nest</span></div>
+  <p>Computer Programming Languages — Complete Notes &nbsp;·&nbsp; Computer Science</p>
+  <p style="margin-top:0.25rem; font-size:0.75rem; opacity:0.4;">Made with ❤️ for students</p>
+</footer>
+
+</body>
+</html>
